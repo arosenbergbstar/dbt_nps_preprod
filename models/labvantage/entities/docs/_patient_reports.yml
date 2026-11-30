@@ -51,3 +51,42 @@ models:
         description: > 
           Report classification derived from report_id ('initial', 'amended_corrected', or 'unclassified'). 
           Warn on 'unclassified'.
+      - name: param_sdc_id
+        data_type: VARCHAR
+        description: SDID from the report event's sdcid parameter.
+      - name: param_request_id
+        data_type: VARCHAR
+        description: Request ID from the report event's keyid1 parameter.
+      - name: param_test_id
+        data_type: VARCHAR
+        description: Test ID from the report event's keyid2 parameter.
+      - name: param_test_version_id
+        data_type: VARCHAR
+        description: Test version ID from the report event's keyid3 parameter.
+      - name: param_report_generation
+        data_type: VARCHAR
+        description: Report generation from the report event's ReportGeneration parameter.
+      - name: param_report_version
+        data_type: VARCHAR
+        description: Report version from the report event's ReportVersion parameter.
+      - name: param_test_instance
+        data_type: VARCHAR
+        description: Test instance from the report event's lvtestinstance parameter.
+      - name: param_report_type
+        data_type: VARCHAR
+        description: Result type from the report event's reporttype parameter.
+      - name: param_job_id
+        data_type: VARCHAR
+        description: Job ID from the report event's jobid parameter.
+      - name: param_worksheet_id
+        data_type: VARCHAR
+        description: Worksheet ID from the report event's worksheetid parameter.
+      - name: param_worksheet_version
+        data_type: VARCHAR
+        description: Worksheet version from the report event's worksheetversion parameter.
+      - name: param_sample_id
+        data_type: VARCHAR
+        description: Sample ID from the report event's sampleid parameter.
+      - name: param_past_result
+        data_type: VARCHAR
+        description: Past result from the report event's pastresult parameter.

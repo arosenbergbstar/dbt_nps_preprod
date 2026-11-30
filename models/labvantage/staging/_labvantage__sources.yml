@@ -25,6 +25,7 @@ sources:
       - name: reagenttype
       - name: reportevent
       - name: reporteventitem
+      - name: reporteventparam
       - name: s_childsample
       - name: s_request
       - name: s_sample

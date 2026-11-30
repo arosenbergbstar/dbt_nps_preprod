@@ -95,6 +95,25 @@ with
         select *
         from report_postli892
     ),
+    reporteventparam_flat as (
+        select
+            report_event_id,
+            max(iff(param_id = 'sdcid', param_value, null)) as param_sdc_id,
+            max(iff(param_id = 'keyid1', param_value, null)) as param_request_id,
+            max(iff(param_id = 'keyid2', param_value, null)) as param_test_id,
+            max(iff(param_id = 'keyid3', param_value, null)) as param_test_version_id,
+            max(iff(param_id = 'ReportGeneration', param_value, null)) as param_report_generation,
+            max(iff(param_id = 'ReportVersion', param_value, null)) as param_report_version,
+            max(iff(param_id = 'lvtestinstance', param_value, null)) as param_test_instance,
+            max(iff(param_id = 'reporttype', param_value, null)) as param_report_type,
+            max(iff(param_id = 'jobid', param_value, null)) as param_job_id,
+            max(iff(param_id = 'worksheetid', param_value, null)) as param_worksheet_id,
+            max(iff(param_id = 'worksheetversion', param_value, null)) as param_worksheet_version,
+            max(iff(param_id = 'sampleid', param_value, null)) as param_sample_id,
+            max(iff(param_id = 'pastresult', param_value, null)) as param_past_result
+        from {{ ref("lv__reporteventparam") }}
+        group by report_event_id
+    ),
     final as (
         select
             request_id,
@@ -105,8 +124,22 @@ with
             report_event_id,
             report_at,
             is_fasttrack_qns_reportid,
-            report_type
+            report_type,
+            param_sdc_id,
+            param_request_id,
+            param_test_id,
+            param_test_version_id,
+            param_report_generation,
+            param_report_version,
+            param_test_instance,
+            param_report_type,
+            param_job_id,
+            param_worksheet_id,
+            param_worksheet_version,
+            param_sample_id,
+            param_past_result
         from report_consolidated
+        left join reporteventparam_flat using (report_event_id)
     )
 
 select *

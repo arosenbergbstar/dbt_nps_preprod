@@ -30,8 +30,8 @@ with
             {{ adapter.quote("MODDT") }} as modified_at,
             {{ adapter.quote("CREATEBY") }} as created_by,
             {{ adapter.quote("CREATEDT") }} as created_at,
-            {{ airbyte_get_emit_col(src) }} as elt_emitted_at,
-            {{ airbyte_get_id_col(src) }} as elt_hash_id
+            {{ adapter.quote("_AIRBYTE_EMITTED_AT") }} as elt_emitted_at,
+            {{ adapter.quote("_AIRBYTE_A_SDIAPPROVALSTEP_HASHID") }} as elt_hash_id
         from source
     ),
     typed as (

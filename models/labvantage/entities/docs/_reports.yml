@@ -1,6 +1,6 @@
 version: 2
 models:
-  - name: reports
+  - name: patient_reports
     description: >
       Patient report events with non-null report content, linked to their test request. Before
       LI-892 (2026-07-13) all such events are kept; from LI-892 onward only Export / Complete

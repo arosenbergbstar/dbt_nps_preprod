@@ -33,7 +33,7 @@ with
             report_event_id,
             report_at,
             is_fasttrack_qns_reportid
-        from {{ ref("reports") }}
+        from {{ ref("patient_reports") }}
         where report_type != 'unclassified'
     ),
 

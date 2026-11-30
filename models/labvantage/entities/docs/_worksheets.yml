@@ -56,7 +56,7 @@ models:
                 severity: warn
         description: >
           Rollup of report_subtype ('amended_corrected', 'initial', or 'unclassified'),
-          matching reports.report_type. Warn on 'unclassified'.
+          matching patient_reports.report_type. Warn on 'unclassified'.
       - name: request_id
         data_type: VARCHAR
         data_tests:

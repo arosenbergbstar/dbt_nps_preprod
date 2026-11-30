@@ -73,7 +73,7 @@ models:
                 +materialized: ephemeral
             staging:
                 +schema: labvantage_base
-                +materialized: view
+                +materialized: table
                 # pii:
                 #     +tags:
                 #         - "pii"

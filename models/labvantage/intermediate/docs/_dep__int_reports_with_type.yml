@@ -1,6 +1,6 @@
 version: 2
 models:
-  - name: int_reports_with_type
+  - name: dep__int_reports_with_type
     description: >
       One row per request and report subtype (initial, amended, corrected).
       Classified report events from patient_reports are joined to worksheets on

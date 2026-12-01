@@ -1,6 +1,9 @@
 version: 2
 models:
   - name: lv__s_sample
+    description: >
+      Staging model for RAW.LABVANTAGE.s_sample. One row per LabVantage sample,
+      with columns renamed and typed for downstream LabVantage models.
     columns:
       - name: sample_id
         data_type: string

@@ -1,0 +1,7 @@
+version: 2
+
+models:
+  - name: lv__s_sampledetail
+    description: >
+      Staging model for RAW.LABVANTAGE.s_sampledetail. One row per source record,
+      with columns renamed and typed for downstream LabVantage models.

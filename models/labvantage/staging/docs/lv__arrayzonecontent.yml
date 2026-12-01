@@ -1,0 +1,7 @@
+version: 2
+
+models:
+  - name: lv__arrayzonecontent
+    description: >
+      Staging model for RAW.LABVANTAGE.arrayzonecontent. One row per source record,
+      with columns renamed and typed for downstream LabVantage models.

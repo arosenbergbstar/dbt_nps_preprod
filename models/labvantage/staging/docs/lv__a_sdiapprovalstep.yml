@@ -1,0 +1,7 @@
+version: 2
+
+models:
+  - name: lv__a_sdiapprovalstep
+    description: >
+      Staging model for RAW.LABVANTAGE.a_sdiapprovalstep. One row per source audit record,
+      with columns renamed and typed for downstream LabVantage models.

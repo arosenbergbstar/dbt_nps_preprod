@@ -2,23 +2,13 @@ version: 2
 models:
   - name: patient_reports
     description: >
-      Patient report events with non-null report content, linked to their test request. Before
-      LI-892 (2026-07-13) all such events are kept; from LI-892 onward only Export / Complete
-      events (the customer-releasable PDF) are kept. One row per report event per request.
+      Patient report events with non-null report content, linked to their test request
+      through report event parameters. Before LI-892 (2026-07-13) all such events are
+      kept; from LI-892 onward only Export / Complete events (the customer-releasable
+      PDF) are kept. One row per report event.
     config:
       materialized: table
     columns:
-      - name: request_id
-        data_type: VARCHAR
-        data_tests:
-          - not_null
-        description: Unique identifier for the test request this report belongs to.
-      - name: report_content
-        data_type: VARCHAR
-        description: Full content/body of the patient report document.
-      - name: report_at
-        data_type: TIMESTAMP_TZ
-        description: Timestamp when the report event was created (i.e., when the report was issued).
       - name: report_event_id
         data_type: VARCHAR
         config:
@@ -28,65 +18,40 @@ models:
           - unique
           - not_null
         description: Unique identifier for the report event. Primary key.
-      - name: report_id
+      - name: request_id
         data_type: VARCHAR
-        description: LabVantage report definition ID (e.g., PatientReport, LDT_PancV2, Multicancer_AM).
-      - name: event_type
+        data_tests:
+          - not_null
+        description: Request ID from the report event's keyid1 parameter.
+      - name: job_id
         data_type: VARCHAR
-        description: Report event type. From LI-892 onward only 'Export' events are kept.
-      - name: disposition
+        description: Job ID from the report event's jobid parameter.
+      - name: worksheet_id
         data_type: VARCHAR
-        description: Report event disposition. From LI-892 onward only 'Complete' events are kept.
-      - name: is_fasttrack_qns_reportid
-        data_type: BOOLEAN
-        description: True if the report ID is PatientReportQNS (fast-track Quantity Not Sufficient report).
-      - name: report_type
+        description: Worksheet ID from the report event's worksheetid parameter.
+      - name: test_id
+        data_type: VARCHAR
+        description: Test ID from the report event's keyid2 parameter.
+      - name: report_subtype
         data_type: VARCHAR
         data_tests:
           - accepted_values:
               arguments:
-                values: ['initial', 'amended_corrected']
+                values: ['initial', 'amended', 'corrected']
               config:
                 severity: warn
-        description: > 
-          Report classification derived from report_id ('initial', 'amended_corrected', or 'unclassified'). 
-          Warn on 'unclassified'.
-      - name: param_sdc_id
+        description: >
+          Lowercased ReportGeneration report event parameter, defaulting to initial
+          when the parameter value is null.
+      - name: report_result
         data_type: VARCHAR
-        description: SDID from the report event's sdcid parameter.
-      - name: param_request_id
+        description: Result from the report event's reporttype parameter.
+      - name: is_fasttrack_qns_reportid
+        data_type: BOOLEAN
+        description: True if the report ID is PatientReportQNS (fast-track Quantity Not Sufficient report).
+      - name: report_at
+        data_type: TIMESTAMP_TZ
+        description: Timestamp when the report event was created (i.e., when the report was issued).
+      - name: report_content
         data_type: VARCHAR
-        description: Request ID from the report event's keyid1 parameter.
-      - name: param_test_id
-        data_type: VARCHAR
-        description: Test ID from the report event's keyid2 parameter.
-      - name: param_test_version_id
-        data_type: VARCHAR
-        description: Test version ID from the report event's keyid3 parameter.
-      - name: param_report_generation
-        data_type: VARCHAR
-        description: Report generation from the report event's ReportGeneration parameter.
-      - name: param_report_version
-        data_type: VARCHAR
-        description: Report version from the report event's ReportVersion parameter.
-      - name: param_test_instance
-        data_type: VARCHAR
-        description: Test instance from the report event's lvtestinstance parameter.
-      - name: param_report_type
-        data_type: VARCHAR
-        description: Result type from the report event's reporttype parameter.
-      - name: param_job_id
-        data_type: VARCHAR
-        description: Job ID from the report event's jobid parameter.
-      - name: param_worksheet_id
-        data_type: VARCHAR
-        description: Worksheet ID from the report event's worksheetid parameter.
-      - name: param_worksheet_version
-        data_type: VARCHAR
-        description: Worksheet version from the report event's worksheetversion parameter.
-      - name: param_sample_id
-        data_type: VARCHAR
-        description: Sample ID from the report event's sampleid parameter.
-      - name: param_past_result
-        data_type: VARCHAR
-        description: Past result from the report event's pastresult parameter.
+        description: Full content/body of the patient report document.

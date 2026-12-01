@@ -27,7 +27,7 @@ with
             report_event_id::text as report_event_id,
             param_id::text as param_id,
             param_description::text as param_description,
-            param_value::text as param_value,
+            iff(param_value='null', null, param_value)::text as param_value,
             param_type_flag::text as param_type_flag,
             user_sequence::integer as user_sequence,
             audit_sequence::integer as audit_sequence,

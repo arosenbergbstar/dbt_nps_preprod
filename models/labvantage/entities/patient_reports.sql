@@ -94,7 +94,7 @@ with
         select
             report_event_id,
             max(iff(param_id = 'keyid1', param_value, null)) as request_id,
-            max(iff(param_id = 'keyid2', param_value, null)) as test_id,
+            max(iff(param_id = 'keyid2', param_value, null)) as purified_plasma_test_id,
             max(iff(param_id = 'keyid3', param_value, null)) as test_version_id,
             max(iff(param_id = 'reporttype', param_value, null)) as report_result,
             max(iff(param_id = 'jobid', param_value, null)) as job_id,
@@ -110,7 +110,7 @@ with
             request_id,
             job_id,
             worksheet_id,
-            test_id,
+            purified_plasma_test_id,
             coalesce(lower(report_subtype), 'initial') as report_subtype,
             report_result,
             is_fasttrack_qns_reportid,

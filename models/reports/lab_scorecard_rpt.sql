@@ -286,6 +286,13 @@ with
         from labvantage_data__rejected_requests
     ),
 
+    report_timestamps_by_job_id as (
+        select * from {{ ref("int_report_timestamps_by_job_id") }}
+    ),
+    report_timestamps_by_test_id as (
+        select * from {{ ref("int_report_timestamps_by_test_id") }}
+    ),
+
     final as (
         select
             labvantage_data__consolidated.request_id,
@@ -342,9 +349,21 @@ with
             labvantage_data__consolidated.hmc_pool_at,
             labvantage_data__consolidated.hmc_sequencing_at,
             labvantage_data__consolidated.flowcell_processing_completed_at,
-            labvantage_data__consolidated.initial_report_at,
-            labvantage_data__consolidated.corrected_report_at,
-            labvantage_data__consolidated.amended_report_at,
+            coalesce(
+                report_timestamps_by_job_id.initial_report_at,
+                report_timestamps_by_test_id.initial_report_at,
+                labvantage_data__consolidated.initial_report_at
+            ) as initial_report_at,
+            coalesce(
+                report_timestamps_by_job_id.corrected_report_at,
+                report_timestamps_by_test_id.corrected_report_at,
+                labvantage_data__consolidated.corrected_report_at
+            ) as corrected_report_at,
+            coalesce(
+                report_timestamps_by_job_id.amended_report_at,
+                report_timestamps_by_test_id.amended_report_at,
+                labvantage_data__consolidated.amended_report_at
+            ) as amended_report_at,
             labvantage_data__consolidated.rejected_at,
             labvantage_data__consolidated.cancelled_at,
             labvantage_data__consolidated.is_cancelled_all_pp_aliquots,
@@ -368,7 +387,6 @@ with
             labvantage_data__jobs.extraction_elution_vol,
             labvantage_data__jobs.pipeline_name,
             labvantage_data__jobs.biomarkers,
-            patient_reports.job_id is not null as is_job_reported,
             pipeline_results.* exclude (job_id),
             pipeline_timestamps.* exclude (job_id)
         from labvantage_data__consolidated
@@ -388,7 +406,9 @@ with
             )
         left join pipeline_results using (job_id)
         left join pipeline_timestamps using (job_id)
-        left join {{ ref("patient_reports") }} using (job_id)
+        left join report_timestamps_by_job_id using (job_id)
+        left join
+            report_timestamps_by_test_id using (request_id, purified_plasma_test_id)
     )
 
 select *

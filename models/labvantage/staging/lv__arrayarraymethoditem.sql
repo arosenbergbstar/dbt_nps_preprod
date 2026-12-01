@@ -42,7 +42,7 @@ with
             sample_type_id::text as sample_type_id,
             review_disposition::text as review_disposition,
             is_execute_calc::boolean as is_execute_calc,
-            is_promote_results::boolean as is_promote_results,
+            -- is_promote_results::boolean as is_promote_results,
             is_create_child_sample::boolean as is_create_child_sample,
             user_sequence::integer as user_sequence,
             audit_sequence::integer as audit_sequence,

@@ -38,7 +38,7 @@ with
     ),
     reports as (
         select *, date_trunc('second', report_at) as report_at_sec
-        from {{ ref("int_reports_with_type") }}
+        from {{ ref("patient_reports") }}
     ),
     report_timestamps as (
         select

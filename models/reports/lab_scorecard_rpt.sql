@@ -19,6 +19,7 @@ with
 
     labvantage_data__purified_plasma as (
         select
+            requests.request_id,
             purified_plasma_samples_agg.purified_plasma_id,
             requests.trf_id,
             subjects.patient_id_list,
@@ -147,6 +148,7 @@ with
     #}
     labvantage_data__rejected_requests as (
         select
+            requests.request_id,
             null as purified_plasma_id,
             requests.trf_id,
             subjects.patient_id_list,
@@ -286,6 +288,7 @@ with
 
     final as (
         select
+            labvantage_data__consolidated.request_id,
             labvantage_data__consolidated.trf_id,
             labvantage_data__consolidated.purified_plasma_id,
             labvantage_data__jobs.job_id,
@@ -365,6 +368,7 @@ with
             labvantage_data__jobs.extraction_elution_vol,
             labvantage_data__jobs.pipeline_name,
             labvantage_data__jobs.biomarkers,
+            patient_reports.job_id is not null as is_job_reported,
             pipeline_results.* exclude (job_id),
             pipeline_timestamps.* exclude (job_id)
         from labvantage_data__consolidated
@@ -384,6 +388,7 @@ with
             )
         left join pipeline_results using (job_id)
         left join pipeline_timestamps using (job_id)
+        left join {{ ref("patient_reports") }} using (job_id)
     )
 
 select *

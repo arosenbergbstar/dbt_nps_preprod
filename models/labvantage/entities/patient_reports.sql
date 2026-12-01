@@ -1,9 +1,6 @@
 {% set li892_effective_date = "2026-07-13 00:00:00 -0700" %}
 
 with
-    reporteventitem as (
-        select report_event_id, request_id from {{ ref("lv__reporteventitem") }}
-    ),
     reportevent as (
         select
             report_event_id,
@@ -17,7 +14,6 @@ with
 
     report as (
         select
-            reporteventitem.request_id,
             reportevent.report_id,
             reportevent.event_type,
             reportevent.disposition,
@@ -42,8 +38,7 @@ with
                 then 'initial'
                 else 'unclassified'
             end as report_type
-        from reporteventitem
-        inner join reportevent using (report_event_id)
+        from reportevent
         where reportevent.report_content is not null
     ),
     {# 
@@ -98,46 +93,29 @@ with
     reporteventparam_flat as (
         select
             report_event_id,
-            max(iff(param_id = 'sdcid', param_value, null)) as param_sdc_id,
-            max(iff(param_id = 'keyid1', param_value, null)) as param_request_id,
-            max(iff(param_id = 'keyid2', param_value, null)) as param_test_id,
-            max(iff(param_id = 'keyid3', param_value, null)) as param_test_version_id,
-            max(iff(param_id = 'ReportGeneration', param_value, null)) as param_report_generation,
-            max(iff(param_id = 'ReportVersion', param_value, null)) as param_report_version,
-            max(iff(param_id = 'lvtestinstance', param_value, null)) as param_test_instance,
-            max(iff(param_id = 'reporttype', param_value, null)) as param_report_type,
-            max(iff(param_id = 'jobid', param_value, null)) as param_job_id,
-            max(iff(param_id = 'worksheetid', param_value, null)) as param_worksheet_id,
-            max(iff(param_id = 'worksheetversion', param_value, null)) as param_worksheet_version,
-            max(iff(param_id = 'sampleid', param_value, null)) as param_sample_id,
-            max(iff(param_id = 'pastresult', param_value, null)) as param_past_result
+            max(iff(param_id = 'keyid1', param_value, null)) as request_id,
+            max(iff(param_id = 'keyid2', param_value, null)) as test_id,
+            max(iff(param_id = 'keyid3', param_value, null)) as test_version_id,
+            max(iff(param_id = 'reporttype', param_value, null)) as report_result,
+            max(iff(param_id = 'jobid', param_value, null)) as job_id,
+            max(iff(param_id = 'worksheetid', param_value, null)) as worksheet_id,
+            max(iff(param_id = 'ReportGeneration', param_value, null)) as report_subtype
         from {{ ref("lv__reporteventparam") }}
         group by report_event_id
     ),
     final as (
         select
-            request_id,
-            report_id,
-            event_type,
-            disposition,
-            report_content,
             report_event_id,
-            report_at,
+            -- report_id,
+            request_id,
+            job_id,
+            worksheet_id,
+            test_id,
+            coalesce(lower(report_subtype), 'initial') as report_subtype,
+            report_result,
             is_fasttrack_qns_reportid,
-            report_type,
-            param_sdc_id,
-            param_request_id,
-            param_test_id,
-            param_test_version_id,
-            param_report_generation,
-            param_report_version,
-            param_test_instance,
-            param_report_type,
-            param_job_id,
-            param_worksheet_id,
-            param_worksheet_version,
-            param_sample_id,
-            param_past_result
+            report_at,
+            report_content
         from report_consolidated
         left join reporteventparam_flat using (report_event_id)
     )

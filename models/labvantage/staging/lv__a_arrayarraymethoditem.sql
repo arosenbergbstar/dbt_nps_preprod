@@ -46,7 +46,7 @@ with
             iff(is_create_child_sample = 'Y', true, false) as is_create_child_sample,
             audit_op_flag::text as audit_op_flag,
             sample_type_id::text as sample_type_id,
-            iff(is_promote_results = 'Y', true, false) as is_promote_results,
+            -- iff(is_promote_results = 'Y', true, false) as is_promote_results,
             modified_tool::text as modified_tool,
             created_by::text as created_by,
             array_method_instance::integer as array_method_instance,
